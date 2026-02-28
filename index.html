@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<script>
+
+if(localStorage.getItem("loggedIn")!=="true"){
+window.location.href="login.html";
+}
+
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Weather Dashboard</h1>
+
+<label>State</label>
+<select id="state" onchange="loadDistricts()" title="Select a state">
+
+<option>Select State</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Kerala">Kerala</option>
+<option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="Telangana">Telangana</option>
+<option value="Odisha">Odisha</option>
+<option value="West Bengal">West Bengal</option>
+<option value="Maharashtra">Maharashtra</option>
+<option value="Gujarat">Gujarat</option>
+<option value="Rajasthan">Rajasthan</option>
+<option value="Punjab">Punjab</option>
+<option value="Haryana">Haryana</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Bihar">Bihar</option>
+<option value="Assam">Assam</option>
+<option value="Jharkhand">Jharkhand</option>
+<option value="Chhattisgarh">Chhattisgarh</option>
+
+</select>
+
+<label>District</label>
+<select id="city" title="Select a district">
+<option>Select District</option>
+</select>
+
+<button onclick="getWeather()">Get Weather</button>
+
+<div class="top">
+
+<div class="temp-section">
+
+<h1 id="temp">--°C</h1>
+<p>Humidity: <span id="humidity">--</span>%</p>
+<p>Wind: <span id="wind">--</span> km/h</p>
+
+</div>
+
+<div class="location">
+
+<h2 id="cityName">City</h2>
+<p id="time"></p>
+
+</div>
+
+</div>
+
+<div class="chart-container">
+
+<canvas id="tempChart"></canvas>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
